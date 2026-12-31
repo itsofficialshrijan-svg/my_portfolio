@@ -211,28 +211,34 @@
         button.disabled = true;
         button.textContent = "Sending…";
         say("");
-        try {
-            const res = await fetch(`https://formsubmit.co/ajax/${CONFIG.email}`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json", Accept: "application/json" },
-                body: JSON.stringify({ name, email, message, _subject: `Portfolio message from ${name}`, _honey: f.elements._honey.value }),
-                signal: AbortSignal.timeout(20000)
-            });
-            const data = await res.json();
-            if (!res.ok || String(data.success) !== "true") throw Error(data.message);
-            f.reset();
-            say("Message sent. Thank you!");
-        } catch (err) {
-            console.warn("Send failed:", err.message);
-            say("Your message was not sent. Your text is still here, so try again, or email ", true);
-            const a = document.createElement("a");
-            a.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Portfolio message from " + name)}&body=${encodeURIComponent(message)}`;
-            a.textContent = CONFIG.email;
-            status.append(a);
-        } finally {
-            button.disabled = false;
-            button.textContent = "Send message";
-        }
+    try {
+    const res = await fetch("https://formsubmit.io/f/b14b0c20-92ce-4cee-92b0-23bf5e55f6f0", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+            name: name,
+            email: email,
+            message: message,
+            _subject: `Portfolio message from ${name}`,
+            _honey: f.elements._honey.value
+        }),
+        signal: AbortSignal.timeout(20000)
+    });
+    const data = await res.json();
+    if (!res.ok || String(data.success) !== "true") throw Error(data.message || "FormSubmit rejected the request");
+    f.reset();
+    say("Message sent. Thank you!");
+} catch (err) {
+    console.warn("Send failed:", err.message);
+    say("Your message was not sent. Your text is still here, so try again, or email ", true);
+    const a = document.createElement("a");
+    a.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Portfolio message from " + name)}&body=${encodeURIComponent(message)}`;
+    a.textContent = CONFIG.email;
+    status.append(a);
+} finally {
+    button.disabled = false;
+    button.textContent = "Send message";
+}
     }));
     const mailBox = $("#mailBox");
     document.querySelectorAll("[data-mail]").forEach(b => b.onclick = () => { $("#who").hidden = true;
