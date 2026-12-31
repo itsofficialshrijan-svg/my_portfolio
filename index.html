@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Shrijan Prajapati | The Series</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono&family=Manrope:wght@400;600&family=Noto+Serif+Devanagari:wght@500;700&family=Shippori+Mincho:wght@500;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="intro" hidden><b>SHRIJAN</b><span>THE SERIES</span></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div id="who" role="dialog" aria-label="Choose a viewer" hidden>
+        <h2>Who’s watching?</h2>
+        <div>
+            <button data-who="recruiter"><i>R</i>Recruiter</button><button data-who="developer"><i>D</i>Developer</button><button data-who="friend"><i>F</i>Friend</button></div>
+    </div>
+    <canvas id="petals" aria-hidden="true"></canvas>
+    <header class="top"><a class="logo" href="#home">SHRIJAN</a>
+        <nav aria-label="Sections"><a href="#about">About</a><a href="#originals">Originals</a><a href="#resume">Resume</a><a href="#cloud">Cloud</a><a href="#contact">Contact</a></nav><button id="switch">Switch viewer</button></header>
+    <div class="hero" id="home">
+        <div class="glow1"></div><i class="streak"></i><i class="streak s2"></i>
+        <div id="art"></div>
+        <div id="portrait"></div>
+        <div class="shade"></div>
+        <div class="title">
+            <p class="mark"><b>S</b> ORIGINAL SERIES</p>
+            <h1>SHRIJAN</h1>
+            <p class="tag">THE SERIES</p>
+            <p class="meta">Sydney · Business Information Systems · 3 Originals</p>
+            <p class="lead"><span id="hello">Hello</span>, I’m Shrijan Prajapati. From Nepal, based in Sydney, turning business requirements into working code.</p>
+            <p id="role">Software development</p>
+            <button class="cta" id="play">▶ Play Intro</button> <a class="cta alt" href="#originals">＋ My work</a> <button type="button" class="cta alt" data-mail>✉ Email me</button> <a class="cta alt" href="#about" aria-label="About me">ⓘ</a></div>
+    </div>
+    <section class="row cont">
+        <h2>Continue exploring</h2>
+        <div class="rail" id="cont"></div>
+    </section>
+    <main>
+        <section class="row" id="about">
+            <h2>About me</h2>
+            <p class="big">I'm Shrijan Prajapati. I'm originally from Nepal, now based in Sydney. I turn business requirements into working code.</p>
+            <p>I have completed my undergrad in Business Information Systems from Lincoln Institute of Higher Education, Australia. That puts me between two sides of a problem: what a business needs and how a system has to be built to deliver it. The part
+                I care about most is the step in the middle, where a requirement becomes a schema, a query and then code that runs.</p>
+            <p>A rule such as "no room can be booked twice for the same night" sounds simple. Making a system actually hold to it takes a data model, a check on overlapping dates and when two people book at once, a transaction with a row lock. That kind
+                of problem is what I like building and debugging and you can try it in the demos below.</p>
+            <h3>Who I am</h3>
+            <div class="tiles">
+                <div class="tile">
+                    <h4>Roots</h4>
+                    <p>From Nepal, carrying my culture with me, from the greetings on this page to the mountains in its artwork.</p>
+                </div>
+                <div class="tile">
+                    <h4>Home now</h4>
+                    <p>Sydney, Australia.</p>
+                </div>
+                <div class="tile">
+                    <h4>Study</h4>
+                    <p>Bachelor of Business Information Systems, Lincoln Institute of Higher Education.</p>
+                </div>
+                <div class="tile">
+                    <h4>Languages</h4>
+                    <p>Human: Nepali and English. <br>Machine: Python, Java, SQL and JavaScript.</br>
+                    </p>
+                </div>
+                <div class="tile">
+                    <h4>How I think</h4>
+                    <p>Requirements first, then the data model, then the code.</p>
+                </div>
+                <div class="tile">
+                    <h4>What I enjoy</h4>
+                    <p>Building projects and debugging technical problems.</p>
+                </div>
+            </div>
+            <h3>What I work on</h3>
+            <div class="tiles">
+                <div class="tile">
+                    <h4>Software development</h4>
+                    <p>Application logic, control flow and problem solving in Python and Java.</p>
+                </div>
+                <div class="tile">
+                    <h4>Web development</h4>
+                    <p>Responsive pages in HTML, CSS Grid and vanilla JavaScript, without a framework. This site is one.</p>
+                </div>
+                <div class="tile">
+                    <h4>Databases</h4>
+                    <p>Keys, constraints, joins and transactions in MySQL, plus SQLite running in the browser.</p>
+                </div>
+                <div class="tile">
+                    <h4>Data analytics</h4>
+                    <p>PySpark for processing larger datasets, Power BI for dashboards and visualisation.</p>
+                </div>
+                <div class="tile">
+                    <h4>Cloud computing</h4>
+                    <p>Exploring cloud technologies, starting with Docker containers.</p>
+                </div>
+                <div class="tile">
+                    <h4>Business systems</h4>
+                    <p>Business information systems and accounting information systems (MYOB).</p>
+                </div>
+            </div>
+            <h3>How I build</h3>
+            <ol class="timeline">
+                <li><b>1. Understand the requirement</b><br>What has to happen, and what must never happen.</li>
+                <li><b>2. Model the data</b><br>Tables, keys and relationships before any screen.</li>
+                <li><b>3. Put rules in the database</b><br>UNIQUE, CHECK and foreign keys, so data redundancy is refused.</li>
+                <li><b>4. Write the queries</b><br>Parameterised, so user input is never pasted into SQL.</li>
+                <li><b>5. Build the interface</b><br>Clear forms and plain messages when something is refused.</li>
+            </ol>
+            <h3>Under the hood of this site</h3>
+            <div class="tiles">
+                <div class="tile">
+                    <h4>Database</h4>
+                    <p>SQLite runs in your browser through <code>sql.js 1.13.0</code>, with foreign keys on and parameterised queries in the demos.</p>
+                </div>
+                <div class="tile">
+                    <h4>Safe console</h4>
+                    <p>Your own queries are read only and run on a throwaway copy of the data.</p>
+                </div>
+                <div class="tile">
+                    <h4>Artwork</h4>
+                    <p>The mountain scene is SVG generated by JavaScript, with a seeded random generator for the blossoms.</p>
+                </div>
+                <div class="tile">
+                    <h4>Petals</h4>
+                    <p>Drawn on a <code>&lt;canvas&gt;</code> with Bézier curves and <code>requestAnimationFrame</code>, at three depths.</p>
+                </div>
+                <div class="tile">
+                    <h4>Storage</h4>
+                    <p>Demo changes are kept in <code>localStorage</code> on your device and can be reset.</p>
+                </div>
+            </div>
+            <h3>Right now</h3>
+            <ul class="timeline">
+                <li>Building practical programming projects</li>
+                <li>Improving my software development skills</li>
+                <li>Exploring data analytics, cloud technologies and AI</li>
+                <li>Learning new tools through hands-on work</li>
+            </ul>
+            <h3>My goal</h3>
+            <p class="big">To grow as an IT professional by combining business knowledge, technical skill and creative problem-solving to build solutions for real-world challenges.</p>
+            <h3>The mountains of home</h3>
+            <p>Eight of the highest Himalayan summits, in metres.</p>
+            <div class="chart scroll" id="chart"></div>
+            <h3>Profile</h3>
+            <dl class="facts">
+                <dt>From</dt>
+                <dd>Nepal 🇳🇵</dd><dt>Based in</dt>
+                <dd>Sydney, Australia 🇦🇺</dd>
+                <dt>Degree</dt>
+                <dd>Bachelor of Business Information Systems</dd><dt>Email</dt>
+                <dd>prajapatishrijan26@gmail.com</dd>
+                <dt>Stack</dt>
+                <dd><code>Python · Java · SQL · JS</code></dd>
+                <dt>Toolbox</dt>
+                <dd><code>git · Docker · VS Code</code></dd>
+                <dt>Sydney time</dt>
+                <dd id="syd">-</dd><dt>Kathmandu time</dt>
+                <dd id="ktm">-</dd>
+            </dl>
+        </section>
+        <section class="row" id="journey">
+            <h2>Season 1: My journey</h2>
+            <div class="rail">
+                <article class="ep"><i>1</i>
+                    <h3>Roots</h3>
+                    <p>Nepal, where the story starts. Home of the culture and the mountains that shape this site.</p>
+                </article>
+                <article class="ep"><i>2</i>
+                    <h3>Study</h3>
+                    <p>Bachelor of Business Information Systems, Lincoln Institute of Higher Education, Australia. </p>
+                </article>
+                <article class="ep"><i>3</i>
+                    <h3>Build</h3>
+                    <p>Three database systems: student records, hotel booking and a library, in MySQL and in the browser.</p>
+                </article>
+                <article class="ep"><i>4</i>
+                    <h3>Next</h3>
+                    <p>Cloud, data analytics and AI, including a plan to take the hotel system to the cloud.</p>
+                </article>
+            </div>
+        </section>
+        <section class="row" id="originals">
+            <h2>Shrijan Originals</h2>
+            <div class="rail"><button class="poster p-students" data-project="students" data-title="Student Records" data-text="Add, search, grade and update students with live SQL." data-tech="SQL · SQLite · JavaScript"><small>Shrijan original</small><b>Student Records</b><span>SQL · SQLite · JavaScript</span></button>
+                <button class="poster p-hotel" data-project="hotel" data-title="Hotel Booking" data-text="Book rooms, with a check that stops double bookings." data-tech="SQL · Constraints · JavaScript"><small>Shrijan original</small><b>Hotel Booking</b><span>SQL · Constraints · JavaScript</span></button>
+                <button class="poster p-library" data-project="library" data-title="The Library" data-text="Lend and return books, track copies and overdue loans." data-tech="SQL · Joins · JavaScript"><small>Shrijan original</small><b>The Library</b><span>SQL · Joins · JavaScript</span></button>
+            </div>
+        </section>
+        <section class="row" id="projects">
+            <h2>Now playing: live demos</h2>
+
+            <p>Three working database demos. They run real SQL in your browser, and your changes stay on this device. All names in them are sample data.</p>
+            <div id="demo">
+                <div class="tiles">
+                    <div class="tile">
+                        <h4>Student record management</h4>
+                        <p>Add, search, grade and update students.</p><button data-app="students" aria-pressed="true">Open demo</button></div>
+                    <div class="tile">
+                        <h4>Hotel room booking</h4>
+                        <p>Book rooms with a check that stops double bookings.</p><button data-app="hotel" aria-pressed="false">Open demo</button></div>
+                    <div class="tile">
+                        <h4>Library management</h4>
+                        <p>Lend and return books, track copies and overdue loans.</p><button data-app="library" aria-pressed="false">Open demo</button></div>
+                </div>
+                <h3>Live demo</h3>
+                <div id="app"></div>
+                <div class="msg" id="msg" role="status"></div>
+                <div id="out">Loading the database…</div>
+                <p><button id="reset">Reset sample data</button></p>
+                <details>
+                    <summary>SQL that just ran</summary><pre id="sqllog"></pre></details>
+                <details>
+                    <summary>Try your own query (read only)</summary>
+                    <form id="console"><textarea name="sql" rows="4" aria-label="SQL query">SELECT course, COUNT(*) AS students, AVG(mark) AS average
+FROM students GROUP BY course;</textarea>
+                        <p><button class="primary">Run query</button></p>
+                    </form>
+                    <div id="result"></div>
+                </details>
+            </div>
+            <h3>Behind the projects</h3>
+            <details class="case">
+                <summary>Student record management</summary>
+                <dl><dt>The need</dt>
+                    <dd>Keep student marks accurate and easy to search.</dd><dt>Data model (browser)</dt>
+                    <dd>A <code>students</code> table with name, email, course and mark.</dd><dt>Rules</dt>
+                    <dd>Emails are unique. Marks must be 0 to 100. Grades: HD 85+, D 75+, C 65+, P 50+, otherwise F.</dd><dt>Try this</dt>
+                    <dd>Add a student using ram@example.com and watch it get refused.</dd><dt>MySQL version</dt>
+                    <dd>Separate students, courses and enrolments tables, a composite primary key, cascading delete and an average-mark report. <a href="01_student_records.sql" download>01_student_records.sql</a></dd>
+                </dl>
+            </details>
+            <details class="case">
+                <summary>Hotel room booking</summary>
+                <dl><dt>The need</dt>
+                    <dd>Never sell the same room twice for the same night.</dd><dt>Data model (browser)</dt>
+                    <dd><code>rooms</code> and <code>bookings</code>, linked by a foreign key. Five rooms: Standard, Deluxe and a Harbour Suite.</dd><dt>Rules</dt>
+                    <dd>A new stay clashes if it starts before another ends and ends after it starts. Check-out day can be the next guest’s check-in day.</dd><dt>Try this</dt>
+                    <dd>Book room 201 for today and see the clash.</dd><dt>MySQL version</dt>
+                    <dd>Adds a guests table, an index for date lookups and a stored procedure that uses a transaction and a row lock against simultaneous bookings. <a href="02_hotel_booking.sql" download>02_hotel_booking.sql</a></dd>
+                </dl>
+            </details>
+            <details class="case">
+                <summary>Library management</summary>
+                <dl><dt>The need</dt>
+                    <dd>Know which copies are on the shelf and which are late.</dd><dt>Data model (browser)</dt>
+                    <dd><code>books</code>, <code>members</code> and <code>loans</code>.</dd><dt>Rules</dt>
+                    <dd>Availability is calculated from open loans, not stored. Loans run 14 days. Returned loans are kept as history.</dd><dt>Try this</dt>
+                    <dd>Lend Learning SQL while its only copy is out.</dd><dt>MySQL version</dt>
+                    <dd>The same three-table design with an overdue report showing days late. <a href="03_library.sql" download>03_library.sql</a></dd>
+                </dl>
+            </details>
+        </section>
+        <section class="row" id="picks">
+            <h2>Top 10 skills in my toolkit</h2>
+            <div class="rail">
+                <div class="rank"><b>1</b><span>Python</span></div>
+                <div class="rank"><b>2</b><span>Java</span></div>
+                <div class="rank"><b>3</b><span>SQL</span></div>
+                <div class="rank"><b>4</b><span>JavaScript</span></div>
+                <div class="rank"><b>5</b><span>HTML + CSS</span></div>
+                <div class="rank"><b>6</b><span>Docker</span></div>
+                <div class="rank"><b>7</b><span>Power BI</span></div>
+                <div class="rank"><b>8</b><span>MySQL</span></div>
+                <div class="rank"><b>9</b><span>GitHub</span></div>
+                <div class="rank"><b>10</b><span>MYOB</span></div>
+            </div>
+        </section>
+        <section class="row" id="resume">
+            <h2>Resume</h2>
+            <p><button type="button" id="printCv">⎙ Print or save as PDF</button></p>
+            <div class="print-only">
+                <p><b>Shrijan Prajapati</b><br>Sydney, Australia · prajapatishrijan26@gmail.com</p>
+            </div>
+            <h3>Profile</h3>
+            <p>Business Information Systems graduate from Nepal, based in Sydney, with a focus on turning business requirements into schemas, queries and working code. Builds database-backed projects and enjoys debugging technical problems. Currently exploring
+                cloud technologies, data analytics and AI.</p>
+            <h3>Education</h3>
+            <ul class="timeline">
+                <li><b>Bachelor of Business Information Systems</b><br>Lincoln Institute of Higher Education, Australia</li>
+            </ul>
+            <h3>Projects</h3>
+            <ul class="timeline">
+                <li><b>Student record management</b><br>SQL, SQLite, JavaScript, MySQL. Search, grading, unique emails, mark limits and an enrolment-based MySQL design.</li>
+                <li><b>Hotel room booking</b><br>Overlapping-date checks in the browser; MySQL stored procedure with a transaction and row lock.</li>
+                <li><b>Library management</b><br>Joins across books, members and loans; live availability and overdue tracking.</li>
+                <li><b>Portfolio website</b><br>HTML, CSS and JavaScript without a framework, with generated SVG artwork and canvas animation.</li>
+            </ul>
+            <h3>Software development</h3>
+            <ul class="chips">
+                <li>Python</li>
+                <li>Java</li>
+                <li>SQL</li>
+            </ul>
+            <h3>Web development</h3>
+            <ul class="chips">
+                <li>HTML</li>
+                <li>CSS (including Grid)</li>
+                <li>JavaScript</li>
+                <li>Responsive design</li>
+            </ul>
+            <h3>Databases</h3>
+            <ul class="chips">
+                <li>MySQL</li>
+                <li>SQLite</li>
+                <li>Keys and constraints</li>
+                <li>Joins</li>
+                <li>Transactions</li>
+                <li>Stored procedures</li>
+            </ul>
+            <h3>Data and analytics</h3>
+            <ul class="chips">
+                <li>Power BI</li>
+                <li>PySpark</li>
+            </ul>
+            <h3>Cloud</h3>
+            <ul class="chips">
+                <li>Docker</li>
+                <li>Cloud technologies (exploring)</li>
+            </ul>
+            <h3>Business software and systems</h3>
+            <ul class="chips">
+                <li>MYOB</li>
+                <li>Business information systems</li>
+                <li>Accounting information systems</li>
+            </ul>
+            <h3>Tools</h3>
+            <ul class="chips">
+                <li>Git</li>
+                <li>GitHub</li>
+                <li>VS Code</li>
+            </ul>
+            <h3>Spoken languages</h3>
+            <ul class="chips">
+                <li>Nepali</li>
+                <li>English</li>
+            </ul>
+            <h3>Interests</h3>
+            <ul class="chips">
+                <li>Cloud computing</li>
+                <li>Artificial intelligence</li>
+                <li>Database management</li>
+                <li>Business information systems</li>
+            </ul>
+        </section>
+        <section class="row" id="cloud">
+            <h2>Cloud journey</h2>
+
+            <p>I'm currently exploring cloud technologies. This is what I'm connecting it to.</p>
+            <div class="tiles">
+                <div class="tile">
+                    <h4>Containers</h4>
+                    <p>Docker, to package an app with what it needs so it runs the same way on any machine.</p>
+                </div>
+                <div class="tile">
+                    <h4>Data at scale</h4>
+                    <p>PySpark for processing larger datasets, with Power BI for reporting.</p>
+                </div>
+                <div class="tile">
+                    <h4>Ship and version</h4>
+                    <p>Git and GitHub to track changes and publish work.</p>
+                </div>
+            </div>
+            <h3>Learning roadmap: my hotel system in the cloud</h3>
+            <p>A plan I'm working towards, not yet built.</p>
+            <ol class="timeline">
+                <li><b>Web page</b><br>HTML, CSS and JavaScript on static hosting, the front door for guests.</li>
+                <li><b>API</b><br>A Python or Java service packaged with Docker, where booking rules are checked.</li>
+                <li><b>Database</b><br>Managed MySQL with backups, reusing the transaction and row-lock design.</li>
+                <li><b>Reports</b><br>Power BI on bookings and occupancy, turning records into decisions.</li>
+            </ol>
+        </section>
+        <section class="row" id="contact">
+            <h2>Let's connect</h2>
+            <p>I'm always interested in learning, collaborating and meeting people who share an interest in technology. Write to me about the projects on this page, databases, web development, cloud, data analytics or AI.</p>
+            <dl><dt>Email</dt>
+                <dd><span class="email">prajapatishrijan26@gmail.com</span> <button type="button" id="copyMail">Copy email</button></dd>
+                <dt>Location</dt>
+                <dd>Sydney, Australia</dd>
+            </dl>
+            <dl id="links"></dl>
+            <form class="mail" id="note">
+                <p><label>Your name<input name="sender" autocomplete="name" required></label></p>
+                <p><label>Your email (so I can reply)<input name="email" type="email" autocomplete="email" required></label></p>
+                <input name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+                <p><label>Message<textarea name="message" rows="5" required></textarea></label></p>
+                <div class="send"><button class="primary">Send message</button></div>
+                <div class="msg" role="status"></div>
+                <small>Your message is delivered by FormSubmit, a third-party form service.</small></form>
+        </section>
+    </main>
+    <section class="final">
+        <h2>Ready for the next episode?</h2><a class="cta" href="#contact">Get in touch</a> <button class="cta alt" id="replay">↻ Watch again</button></section>
+    <footer>❀ सुभाय् (subhay),धन्यवाद (Dhanyabad),Thank you for visiting ❀<br><br>© 2026 Shrijan Prajapati. All rights reserved.</footer>
+    <dialog id="modal">
+        <div class="art">
+            <h2></h2>
+        </div>
+        <p class="d"></p>
+        <p class="t"></p><button class="cta" id="run">▶ Play live demo</button> <button class="cta alt" id="close">Close</button></dialog>
+    <button type="button" class="fab" data-mail aria-haspopup="dialog">✉ Email me</button>
+    <dialog id="mailBox" aria-labelledby="mailTitle">
+        <h2 id="mailTitle">Email Shrijan</h2>
+        <p class="email">prajapatishrijan26@gmail.com</p>
+        <form class="mail">
+            <p><label>Your name<input name="sender" autocomplete="name" required></label></p>
+            <p><label>Your email (so I can reply)<input name="email" type="email" autocomplete="email" required></label></p>
+            <input name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+            <p><label>Message<textarea name="message" rows="5" required></textarea></label></p>
+            <div class="send"><button class="primary">Send message</button></div>
+            <div class="msg" role="status"></div>
+            <small>Your message is delivered by FormSubmit, a third-party form service.</small></form>
+        <p><button type="button" id="mailClose">Close</button></p>
+    </dialog>
+    <dialog id="reel">
+        <div>
+            <h2></h2>
+            <p></p><i></i></div><button class="cta alt" id="skip">Skip intro</button></dialog>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/sql-asm.js"></script>
+    <script src="config.js"></script>
+    <script src="db.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
