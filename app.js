@@ -212,20 +212,20 @@
         button.textContent = "Sending…";
         say("");
     try {
-    const res = await fetch("https://formsubmit.io/f/b14b0c20-92ce-4cee-92b0-23bf5e55f6f0", {
+    const formData = new FormData();
+    formData.append("Full name", name);
+    formData.append("Email", email);
+    formData.append("Message", message);
+    formData.append("_subject", `Portfolio message from ${name}`);
+
+    const res = await fetch(CONFIG.formEndpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-            name: name,
-            email: email,
-            message: message,
-            _subject: `Portfolio message from ${name}`,
-            _honey: f.elements._honey.value
-        }),
+        body: formData,
         signal: AbortSignal.timeout(20000)
     });
-    const data = await res.json();
-    if (!res.ok || String(data.success) !== "true") throw Error(data.message || "FormSubmit rejected the request");
+
+    if (!res.ok) throw Error("FormSubmit rejected the request");
+
     f.reset();
     say("Message sent. Thank you!");
 } catch (err) {
