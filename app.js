@@ -199,51 +199,64 @@
     $("#copyMail").onclick = () => copy(CONFIG.email, $("#note .msg"), "Email address copied.");
     /* Send straight from the page. FormSubmit forwards the message to CONFIG.email. */
     document.querySelectorAll("form.mail").forEach(f => f.addEventListener("submit", async e => {
-        e.preventDefault();
-        const button = f.querySelector(".send button"),
+        const button = f.querySelector(".send button, button[type='submit']"),
             status = f.querySelector(".msg");
-        const name = f.elements.sender.value.trim(),
-            email = f.elements.email.value.trim(),
-            message = f.elements.message.value.trim();
+        if (!status) return;
+
+        e.preventDefault();
+        const nameInput = f.elements["Full name"] || f.elements.sender;
+        const emailInput = f.elements["Email"] || f.elements.email;
+        const msgInput = f.elements["Message"] || f.elements.message;
+        const name = (nameInput?.value || "").trim(),
+            email = (emailInput?.value || "").trim(),
+            message = (msgInput?.value || "").trim();
         const say = (text, bad) => { status.className = bad ? "msg bad" : "msg";
             status.textContent = text; };
-        if (!name || !message) return say("Please write your name and a message.", true);
-        button.disabled = true;
-        button.textContent = "Sending…";
+        if (!name || !email || !message) return say("Please fill in your name, email, and message.", true);
+        if (button) {
+            button.disabled = true;
+            button.textContent = "Sending…";
+        }
         say("");
-    try {
-    const formData = new FormData();
-    formData.append("Full name", name);
-    formData.append("Email", email);
-    formData.append("Message", message);
-    formData.append("_subject", `Portfolio message from ${name}`);
+        try {
+            const formData = new FormData(f);
+            formData.set("Full name", name);
+            formData.set("Email", email);
+            formData.set("Message", message);
+            formData.set("_subject", `Portfolio message from ${name}`);
 
-    const res = await fetch(CONFIG.formEndpoint, {
-        method: "POST",
-        body: formData,
-        signal: AbortSignal.timeout(20000)
-    });
+            const res = await fetch(CONFIG.formEndpoint, {
+                method: "POST",
+                body: formData,
+                headers: { Accept: "application/json" },
+                signal: AbortSignal.timeout(20000)
+            });
 
-    if (!res.ok) throw Error("FormSubmit rejected the request");
+            if (!res.ok) {
+                const errText = await res.text().catch(() => "");
+                throw Error(`FormSubmit rejected the request (${res.status}): ${errText}`);
+            }
 
-    f.reset();
-    say("Message sent. Thank you!");
-} catch (err) {
-    console.warn("Send failed:", err.message);
-    say("Your message was not sent. Your text is still here, so try again, or email ", true);
-    const a = document.createElement("a");
-    a.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Portfolio message from " + name)}&body=${encodeURIComponent(message)}`;
-    a.textContent = CONFIG.email;
-    status.append(a);
-} finally {
-    button.disabled = false;
-    button.textContent = "Send message";
-}
+            f.reset();
+            say("Message sent. Thank you!");
+        } catch (err) {
+            console.warn("Send failed:", err.message);
+            say("Your message was not sent. Your text is still here, so try again, or email ", true);
+            const a = document.createElement("a");
+            a.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Portfolio message from " + name)}&body=${encodeURIComponent(message)}`;
+            a.textContent = CONFIG.email;
+            status.append(a);
+        } finally {
+            if (button) {
+                button.disabled = false;
+                button.textContent = "Send message";
+            }
+        }
     }));
     const mailBox = $("#mailBox");
     document.querySelectorAll("[data-mail]").forEach(b => b.onclick = () => { $("#who").hidden = true;
         mailBox.showModal(); });
-    $("#mailClose").onclick = () => mailBox.close();
+    $("#mailClose")?.addEventListener("click", () => mailBox.close());
     $("#printCv").onclick = () => print();
 
     /* Highlight the section being read, and fade sections in */
