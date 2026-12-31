@@ -381,16 +381,15 @@ FROM students GROUP BY course;</textarea>
                 <dd>Sydney, Australia</dd>
             </dl>
             <dl id="links"></dl>
-           <form class="mail" id="note" action="https://formsubmit.io/f/b14b0c20-92ce-4cee-92b0-23bf5e55f6f0" method="POST">
-    <p><label>Your name<input name="Full name" autocomplete="name" required></label></p>
-    <p><label>Your email (so I can reply)<input name="Email" type="email" autocomplete="email" required></label></p>
-    <input name="_formsubmit_id" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
-    <p><label>Message<textarea name="Message" rows="5" required></textarea></label></p>
-    <div class="send"><button class="primary" type="submit">Send message</button></div>
-    <div class="msg" role="status"></div>
-    <small>Your message is delivered by FormSubmit, a third-party form service.</small>
-</form>
-
+            <form class="mail" id="note" action="https://formsubmit.io/f/b14b0c20-92ce-4cee-92b0-23bf5e55f6f0" method="POST">
+                <p><label>Your name<input name="Full name" autocomplete="name" required></label></p>
+                <p><label>Your email (so I can reply)<input name="Email" type="email" autocomplete="email" required></label></p>
+                <input name="_formsubmit_id" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+                <p><label>Message<textarea name="Message" rows="5" required></textarea></label></p>
+                <div class="send"><button class="primary" type="submit">Send message</button></div>
+                <div class="msg" role="status"></div>
+                <small>Your message is delivered by FormSubmit, a third-party form service.</small>
+            </form>
         </section>
     </main>
     <section class="final">
@@ -405,23 +404,24 @@ FROM students GROUP BY course;</textarea>
     <button type="button" class="fab" data-mail aria-haspopup="dialog">✉ Email me</button>
     <dialog id="mailBox" aria-labelledby="mailTitle">
         <h2 id="mailTitle">Email Shrijan</h2>
+        <button type="button" id="mailClose" aria-label="Close">✕</button>
         <p class="email">prajapatishrijan26@gmail.com</p>
         <form action="https://formsubmit.io/f/b14b0c20-92ce-4cee-92b0-23bf5e55f6f0" method="POST">
-  <input type="text" name="Full name" required>
-  <input type="email" name="Email" required>
-  <select name="Topic" required>
-    <option>Sales</option>
-    <option>Support</option>
-    <option>Partnerships</option>
-    <option>Other</option>
-  </select>
-  <textarea name="Message" required></textarea>
+            <input type="text" name="Full name" required>
+            <input type="email" name="Email" required>
+            <select name="Topic" required>
+                <option>Sales</option>
+                <option>Support</option>
+                <option>Partnerships</option>
+                <option>Other</option>
+            </select>
+            <textarea name="Message" required></textarea>
 
-  <!-- Honeypot: bots fill it in, people never see it. Leave it empty. -->
-  <input type="text" name="_formsubmit_id" tabindex="-1" autocomplete="off" hidden>
+            <!-- Honeypot: bots fill it in, people never see it. Leave it empty. -->
+            <input type="text" name="_formsubmit_id" tabindex="-1" autocomplete="off" hidden>
 
-  <button type="submit">Send message</button>
-</form>
+            <button type="submit">Send message</button>
+        </form>
     </dialog>
     <dialog id="reel">
         <div>
