@@ -381,14 +381,16 @@ FROM students GROUP BY course;</textarea>
                 <dd>Sydney, Australia</dd>
             </dl>
             <dl id="links"></dl>
-            <form class="mail" id="note">
-                <p><label>Your name<input name="sender" autocomplete="name" required></label></p>
-                <p><label>Your email (so I can reply)<input name="email" type="email" autocomplete="email" required></label></p>
-                <input name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
-                <p><label>Message<textarea name="message" rows="5" required></textarea></label></p>
-                <div class="send"><button class="primary">Send message</button></div>
-                <div class="msg" role="status"></div>
-                <small>Your message is delivered by FormSubmit, a third-party form service.</small></form>
+           <form class="mail" id="note" action="https://formsubmit.io/f/b14b0c20-92ce-4cee-92b0-23bf5e55f6f0" method="POST">
+    <p><label>Your name<input name="Full name" autocomplete="name" required></label></p>
+    <p><label>Your email (so I can reply)<input name="Email" type="email" autocomplete="email" required></label></p>
+    <input name="_formsubmit_id" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+    <p><label>Message<textarea name="Message" rows="5" required></textarea></label></p>
+    <div class="send"><button class="primary" type="submit">Send message</button></div>
+    <div class="msg" role="status"></div>
+    <small>Your message is delivered by FormSubmit, a third-party form service.</small>
+</form>
+
         </section>
     </main>
     <section class="final">
