@@ -197,6 +197,7 @@
     const copy = (text, out, done) => (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
         .then(() => out.textContent = done, () => out.textContent = "Copying is blocked here. Select the text and copy it.");
     $("#copyMail").onclick = () => copy(CONFIG.email, $("#note .msg"), "Email address copied.");
+
     /* Send straight from the page. FormSubmit forwards the message to CONFIG.email. */
     document.querySelectorAll("form.mail").forEach(f => f.addEventListener("submit", async e => {
         const button = f.querySelector(".send button, button[type='submit']"),
@@ -242,11 +243,6 @@
             say("Message sent. Thank you!");
         } catch (err) {
             console.warn("Send failed:", err.message);
-            const honeypot = f.elements["_formsubmit_id"]?.value || "";
-            if (!honeypot && f.action && /^https?:\/\//i.test(f.action) && !String(err.message || "").includes("rejected the request")) {
-                f.submit();
-                return;
-            }
             say("Your message was not sent. Your text is still here, so try again, or email ", true);
             const a = document.createElement("a");
             a.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Portfolio message from " + name)}&body=${encodeURIComponent(message)}`;
@@ -259,6 +255,7 @@
             }
         }
     }));
+
     const mailBox = $("#mailBox");
     document.querySelectorAll("[data-mail]").forEach(b => b.onclick = () => { $("#who").hidden = true;
         mailBox.showModal(); });
@@ -271,7 +268,6 @@
         if (e.isIntersecting) links2.forEach(a => a.classList.toggle("on", a.hash === "#" + e.target.id));
     }), { rootMargin: "-40% 0px -55% 0px" });
     document.querySelectorAll("main > section").forEach(s => spy.observe(s));
-
 
     /* Opening, profiles, episodes, posters, intro reel */
     const who = $("#who"),
