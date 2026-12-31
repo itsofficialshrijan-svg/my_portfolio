@@ -218,13 +218,14 @@
             button.textContent = "Sending…";
         }
         say("");
-        try {
-            const formData = new FormData(f);
-            formData.set("Full name", name);
-            formData.set("Email", email);
-            formData.set("Message", message);
-            formData.set("_subject", `Portfolio message from ${name}`);
 
+        const formData = new FormData(f);
+        formData.set("Full name", name);
+        formData.set("Email", email);
+        formData.set("Message", message);
+        formData.set("_subject", `Portfolio message from ${name}`);
+
+        try {
             const res = await fetch(CONFIG.formEndpoint, {
                 method: "POST",
                 body: formData,
@@ -241,6 +242,11 @@
             say("Message sent. Thank you!");
         } catch (err) {
             console.warn("Send failed:", err.message);
+            const honeypot = f.elements["_formsubmit_id"]?.value || "";
+            if (!honeypot && f.action && /^https?:\/\//i.test(f.action) && !String(err.message || "").includes("rejected the request")) {
+                f.submit();
+                return;
+            }
             say("Your message was not sent. Your text is still here, so try again, or email ", true);
             const a = document.createElement("a");
             a.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Portfolio message from " + name)}&body=${encodeURIComponent(message)}`;
